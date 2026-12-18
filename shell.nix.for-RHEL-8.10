@@ -92,7 +92,8 @@ in
     ];
 
     shellHook = ''
-		export LD_LIBRARY_PATH="/opt/gcc-12.4.0/lib64:${LD_LIBRARY_PATH:-}"
+    	export LD_LIBRARY_PATH="/opt/gcc-12.4.0/lib64:''${LD_LIBRARY_PATH:-}"
+		#export LD_LIBRARY_PATH="/opt/gcc-12.4.0/lib64:$LD_LIBRARY_PATH"
 		# Pin mill version for the standalone launcher (also inherited by server subprocesses)
   		export MILL_VERSION="''${MILL_VERSION:-$(cat .mill-version 2>/dev/null)}"
 
